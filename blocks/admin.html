@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Upload | PixelPlay Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html">PixelPlay Hub</a>
+      <nav class="nav-links">
+        <a href="index.html">Store</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </header>
+
+    <main class="admin-panel">
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Upload new game or app</p>
+          <h2>Publish a downloadable product</h2>
+        </div>
+        <form class="upload-form" action="/upload-product" method="POST" enctype="multipart/form-data">
+          <label>
+            Product name
+            <input required name="name" placeholder="Enter title" />
+          </label>
+          <label>
+            Description
+            <textarea name="description" placeholder="Product description"></textarea>
+          </label>
+          <label>
+            Price in cents
+            <input required name="price" type="number" min="100" placeholder="999" />
+          </label>
+          <label>
+            Category
+            <select name="category">
+              <option value="game">Game</option>
+              <option value="app">App</option>
+            </select>
+          </label>
+          <label>
+            Game/app file
+            <input required name="file" type="file" />
+          </label>
+          <button class="btn primary" type="submit">Upload product</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

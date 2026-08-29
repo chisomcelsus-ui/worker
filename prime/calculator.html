@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body class="dark">
+    <main class="calc-app">
+        <div class="calc-card">
+            <header class="calc-header">
+                <h1>Scientific Calculator</h1>
+                <button class="angle-toggle" id="angleToggle" aria-pressed="false" title="Toggle degrees/radians">
+                    <span class="angle-label">DEG</span>
+                </button>
+            </header>
+
+            <section class="display-panel" aria-live="polite">
+                <div class="memory-indicator" id="memoryIndicator" hidden>M</div>
+                <div class="expression" id="expressionDisplay">&nbsp;</div>
+                <div class="result" id="resultDisplay">0</div>
+            </section>
+
+            <section class="keypad" aria-label="Calculator keypad">
+                <div class="key-row memory-row">
+                    <button class="key key-fn" data-action="mc" title="Memory Clear">MC</button>
+                    <button class="key key-fn" data-action="mr" title="Memory Recall">MR</button>
+                    <button class="key key-fn" data-action="m-plus" title="Memory Add">M+</button>
+                    <button class="key key-fn" data-action="m-minus" title="Memory Subtract">M−</button>
+                </div>
+
+                <div class="key-row">
+                    <button class="key key-fn" data-action="clear" title="Clear (Esc)">C</button>
+                    <button class="key key-fn" data-action="backspace" title="Backspace">⌫</button>
+                    <button class="key key-fn" data-insert="(">(</button>
+                    <button class="key key-fn" data-insert=")">)</button>
+                </div>
+
+                <div class="key-row">
+                    <button class="key key-fn" data-fn="sin">sin</button>
+                    <button class="key key-fn" data-fn="cos">cos</button>
+                    <button class="key key-fn" data-fn="tan">tan</button>
+                    <button class="key key-op" data-insert="/">÷</button>
+                </div>
+
+                <div class="key-row">
+                    <button class="key key-fn" data-fn="log">log</button>
+                    <button class="key key-fn" data-fn="ln">ln</button>
+                    <button class="key key-fn" data-fn="sqrt">√</button>
+                    <button class="key key-op" data-insert="*">×</button>
+                </div>
+
+                <div class="key-row">
+                    <button class="key key-fn" data-insert="^">x^y</button>
+                    <button class="key key-fn" data-action="factorial" title="Factorial">n!</button>
+                    <button class="key key-const" data-insert="π">π</button>
+                    <button class="key key-op" data-insert="-">−</button>
+                </div>
+
+                <div class="key-row">
+                    <button class="key key-num" data-insert="7">7</button>
+                    <button class="key key-num" data-insert="8">8</button>
+                    <button class="key key-num" data-insert="9">9</button>
+                    <button class="key key-op" data-insert="+">+</button>
+                </div>
+
+                <div class="key-row">
+                    <button class="key key-num" data-insert="4">4</button>
+                    <button class="key key-num" data-insert="5">5</button>
+                    <button class="key key-num" data-insert="6">6</button>
+                    <button class="key key-const" data-insert="e">e</button>
+                </div>
+
+                <div class="key-row key-row-bottom">
+                    <button class="key key-num" data-insert="1">1</button>
+                    <button class="key key-num" data-insert="2">2</button>
+                    <button class="key key-num" data-insert="3">3</button>
+                    <button class="key key-equals" data-action="equals">=</button>
+                    <button class="key key-num key-zero" data-insert="0">0</button>
+                    <button class="key key-num" data-insert=".">.</button>
+                </div>
+            </section>
+
+            <footer class="calc-footer">
+                <span>Keyboard: numbers, operators, Enter (=), Backspace, Esc (clear)</span>
+            </footer>
+        </div>
+    </main>
+    <script src="calculator.js" defer></script>
+</body>
+</html>

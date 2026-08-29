@@ -1,0 +1,20 @@
+.rectangle{
+    width: 15rem;
+    height: 6rem;
+    background-color: brown;
+    display: flex;
+    padding: 100px 100px 100px ;
+    place-items: center;
+}
+.eric{
+    width: 5rem;
+    height: 5rem;
+    background-color: pink;
+    margin-right: 3rem;
+    margin-left: 1rem;
+}
+.ife{
+    width: 5rem;
+    height: 5rem;
+    background-color: pink;
+}

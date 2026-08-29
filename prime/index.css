@@ -1,0 +1,419 @@
+﻿:root {
+    --bg: #e9ecff;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #475569;
+    --accent: #2563eb;
+    --shadow: 0 26px 78px rgba(15, 23, 42, 0.14);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #eff2ff 0%, #e2e8f0 100%);
+}
+
+body.dark {
+    --bg: #00060a;
+    --card: #05060b;
+    --text: #eef6ff;
+    --muted: #98a6bf;
+    --accent: #3b82f6;
+    --shadow: 0 40px 140px rgba(0, 0, 0, 0.7);
+    background: linear-gradient(180deg, #00030a 0%, #070912 100%);
+}
+
+.clock-app {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.clock-card {
+    width: min(460px, 100%);
+    padding: 32px;
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.clock-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), transparent 40%, rgba(37, 99, 235, 0.04));
+    pointer-events: none;
+}
+
+body.dark .clock-card {
+    background: #06080f;
+    border-color: rgba(148, 163, 184, 0.12);
+}
+
+.led-panel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.8));
+    padding: 18px 28px;
+    border-radius: 12px;
+    box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.75), 0 18px 44px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark .led-panel {
+    background: linear-gradient(180deg, rgba(0,0,0,0.98), rgba(3,5,9,0.94));
+    box-shadow: inset 0 14px 36px rgba(0,0,0,0.85), 0 32px 80px rgba(0,0,0,0.8);
+    border-color: rgba(255,255,255,0.02);
+}
+
+.digits {
+    display: inline-block;
+    min-width: 2.2ch;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 900;
+    font-size: clamp(3.2rem, 6vw, 5rem);
+    color: #5ef7ff;
+    letter-spacing: 0.02em;
+    text-shadow:
+        0 0 16px rgba(94, 247, 255, 0.35),
+        0 0 32px rgba(94, 247, 255, 0.16),
+        0 6px 20px rgba(0, 0, 0, 0.75);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+    padding: 0 6px;
+    border-radius: 6px;
+}
+
+.colon {
+    color: #ffd166;
+    font-weight: 900;
+    font-size: clamp(3.2rem, 6vw, 5rem);
+    line-height: 1;
+    text-shadow: 0 0 8px rgba(255, 209, 102, 0.18), 0 0 18px rgba(255, 209, 102, 0.08);
+    animation: blink 1s step-start infinite;
+}
+
+.am-pm {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-left: 10px;
+    align-self: flex-end;
+    padding-bottom: 6px;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.theme-toggle {
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: rgba(59, 130, 246, 0.25);
+    color: #1d4ed8;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 14px;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    background: rgba(59, 130, 246, 0.38);
+    box-shadow: 0 14px 30px rgba(59, 130, 246, 0.2);
+}
+
+body.dark .theme-toggle {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.28);
+    color: #d4e8ff;
+    box-shadow: 0 16px 32px rgba(59, 130, 246, 0.16);
+}
+
+body.dark .theme-toggle:hover {
+    background: rgba(59, 130, 246, 0.22);
+    box-shadow: 0 18px 36px rgba(59, 130, 246, 0.24);
+}
+
+.time-display {
+    position: relative;
+    z-index: 1;
+    margin-top: 34px;
+    font-size: clamp(3.5rem, 6vw, 5rem);
+    letter-spacing: 0.12em;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.analog-clock {
+    position: relative;
+    width: min(190px, 55vw);
+    aspect-ratio: 1;
+    margin: 24px auto 0;
+    border: 7px solid rgba(59, 130, 246, 0.8);
+    border-radius: 50%;
+    background:
+        repeating-conic-gradient(from -1deg, rgba(59, 130, 246, 0.72) 0deg 2deg, transparent 2deg 30deg),
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 0 62%, rgba(219, 234, 254, 0.9) 100%);
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22), inset 0 0 18px rgba(37, 99, 235, 0.12);
+}
+
+body.dark .analog-clock {
+    border-color: #60a5fa;
+    background:
+        repeating-conic-gradient(from -1deg, rgba(147, 197, 253, 0.8) 0deg 2deg, transparent 2deg 30deg),
+        radial-gradient(circle, #152235 0 62%, #08111f 100%);
+    box-shadow: 0 0 28px rgba(59, 130, 246, 0.42), inset 0 0 18px rgba(96, 165, 250, 0.16);
+}
+
+.clock-number {
+    position: absolute;
+    z-index: 1;
+    color: var(--text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.number-12 { top: 9px; left: 50%; transform: translateX(-50%); }
+.number-3 { top: 50%; right: 10px; transform: translateY(-50%); }
+.number-6 { bottom: 9px; left: 50%; transform: translateX(-50%); }
+.number-9 { top: 50%; left: 10px; transform: translateY(-50%); }
+
+.clock-hand {
+    position: absolute;
+    z-index: 2;
+    bottom: 50%;
+    left: 50%;
+    width: 4px;
+    border-radius: 999px;
+    transform: translateX(-50%) rotate(0deg);
+    transform-origin: bottom center;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hour-hand { height: 24%; background: var(--text); }
+.minute-hand { height: 34%; background: var(--accent); }
+.second-hand { height: 39%; width: 2px; background: #ef4444; }
+
+.clock-center {
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #ef4444;
+    transform: translate(-50%, -50%);
+}
+
+.date-display {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+.time-editor {
+    margin-top: 26px;
+    display: grid;
+    gap: 14px;
+    position: relative;
+    z-index: 1;
+}
+
+.time-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.time-inputs label,
+.alarm-inputs label {
+    display: grid;
+    gap: 8px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+}
+
+.time-inputs input,
+.alarm-inputs input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--text);
+    font-size: 1rem;
+}
+
+body.dark .time-inputs input,
+body.dark .alarm-inputs input {
+    background: rgba(10, 14, 21, 0.92);
+    border-color: rgba(94, 204, 255, 0.16);
+    color: #f8fafc;
+}
+
+.theme-toggle {
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--accent);
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 14px;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.dark .theme-toggle {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.28);
+    color: #9ec9ff;
+}
+
+.time-actions,
+.alarm-actions,
+.stopwatch-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.time-actions button,
+.alarm-actions button,
+.stopwatch-actions button {
+    flex: 1;
+    border: none;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.time-actions button:hover,
+.alarm-actions button:hover,
+.stopwatch-actions button:hover,
+.time-actions button:focus,
+.alarm-actions button:focus,
+.stopwatch-actions button:focus {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
+    outline: none;
+}
+
+/* Give every action an immediate, touch-friendly flash after a tap. */
+.theme-toggle:active,
+.time-actions button:active,
+.alarm-actions button:active,
+.stopwatch-actions button:active {
+    transform: translateY(0) scale(0.97);
+    filter: brightness(1.14);
+    box-shadow: 0 0 14px rgba(96, 165, 250, 0.9), 0 0 32px rgba(59, 130, 246, 0.55);
+}
+
+.tap-glow {
+    position: relative;
+    isolation: isolate;
+    transform: scale(0.96) !important;
+    filter: brightness(1.24) !important;
+    box-shadow: 0 0 18px 5px rgba(96, 165, 250, 0.95), 0 0 48px 12px rgba(37, 99, 235, 0.65) !important;
+}
+
+.tap-glow::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -9px;
+    border: 3px solid rgba(191, 219, 254, 0.95);
+    border-radius: inherit;
+    pointer-events: none;
+    animation: tap-glow 850ms ease-out forwards;
+}
+
+@keyframes tap-glow {
+    from { opacity: 1; transform: scale(0.9); }
+    to { opacity: 0; transform: scale(1.24); }
+}
+
+.time-actions button.secondary,
+.alarm-actions button.secondary,
+.stopwatch-actions button.secondary {
+    background: rgba(15, 23, 42, 0.12);
+    color: var(--text);
+}
+
+body.dark .time-actions button.secondary,
+body.dark .alarm-actions button.secondary,
+body.dark .stopwatch-actions button.secondary {
+    background: rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+}
+
+.alarm-panel,
+.stopwatch-panel {
+    margin-top: 22px;
+    padding: 14px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.006));
+    border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+body.dark .alarm-panel,
+body.dark .stopwatch-panel {
+    background: rgba(5, 8, 14, 0.9);
+    border-color: rgba(94, 204, 255, 0.12);
+}
+
+.alarm-panel h3,
+.stopwatch-panel h3 {
+    margin: 0 0 10px 0;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.alarm-status {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.stopwatch-display {
+    font-family: 'Courier New', monospace;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.laps {
+    margin-top: 10px;
+    padding-left: 18px;
+    max-height: 120px;
+    overflow: auto;
+}
+
+.laps li {
+    font-family: 'Courier New', monospace;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+\n.alarm-settings {\n  display: flex;\n  gap: 10px;\n  margin-top: 10px;\n  align-items: center;\n}\n.alarm-settings label {\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n  font-size: 0.85rem;\n  color: var(--muted);\n}\n.alarm-settings .file-input input {\n  padding: 6px;\n}\n

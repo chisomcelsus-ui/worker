@@ -1,0 +1,49 @@
+* {
+  padding:0;
+  margin:0;
+  box-sizing: border-box;
+}
+
+.container {
+    font-family:Arial, Helvetica, sans-serif;
+    background:#F5D04E;
+    padding:50px;
+    justify-content:center;
+    display: flex;
+    height:100vh;
+}
+
+.page {
+    background-color: #fff;
+    width:29rem;
+    height: 29rem;
+    padding-left:4rem;
+    padding-top:2rem;
+    border-radius:1rem;
+    box-shadow: 0 12rem 25rem rgba(0, 0, 0, 0.35);
+}
+
+.image-container {
+   width:25rem;
+   height:18rem;
+   border-radius:20%;
+}
+
+.button{
+    background-color:#F5D04E;    
+}
+
+.yip{
+    display: flex;
+    align-items: center;
+    gap:12px;
+    color: #0f0000;
+    font-size:14px;
+}
+
+.yip img{
+    width:35px;
+    height:35px;
+    object-fit:cover;
+}
+   

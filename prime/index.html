@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analog & Digital Clock</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <main class="clock-app">
+        <div class="clock-card">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span id="themeLabel">Dark Mode</span>
+            </button>
+            <div class="time-display" id="timeDisplay">
+                <div class="led-panel">
+                    <span class="digits" id="hours">00</span>
+                    <span class="colon" id="colon1">:</span>
+                    <span class="digits" id="minutes">00</span>
+                    <span class="colon" id="colon2">:</span>
+                    <span class="digits" id="seconds">00</span>
+                    <span class="am-pm" id="amPm">AM</span>
+                </div>
+            </div>
+            <div class="analog-clock" role="img" aria-label="Analog clock showing the current time">
+                <span class="clock-number number-12">12</span>
+                <span class="clock-number number-3">3</span>
+                <span class="clock-number number-6">6</span>
+                <span class="clock-number number-9">9</span>
+                <span class="clock-hand hour-hand" id="hourHand"></span>
+                <span class="clock-hand minute-hand" id="minuteHand"></span>
+                <span class="clock-hand second-hand" id="secondHand"></span>
+                <span class="clock-center"></span>
+            </div>
+            <div class="date-display" id="dateDisplay">Loading date...</div>
+            <div class="time-editor">
+                <div class="time-inputs">
+                    <label>
+                        HH
+                        <input type="number" id="hoursInput" min="0" max="23" placeholder="00">
+                    </label>
+                    <label>
+                        MM
+                        <input type="number" id="minutesInput" min="0" max="59" placeholder="00">
+                    </label>
+                    <label>
+                        SS
+                        <input type="number" id="secondsInput" min="0" max="59" placeholder="00">
+                    </label>
+                </div>
+                <div class="time-actions">
+                    <button id="setTimeButton">Set Time</button>
+                    <button id="resetTimeButton" class="secondary">Reset</button>
+                </div>
+            </div>
+            <div class="alarm-panel">
+                <h3>Alarm</h3>
+                <div class="alarm-inputs">
+                    <label>
+                        HH
+                        <input type="number" id="alarmHours" min="1" max="12" placeholder="07">
+                    </label>
+                    <label>
+                        MM
+                        <input type="number" id="alarmMinutes" min="0" max="59" placeholder="30">
+                    </label>
+                    <label>
+                        SS
+                        <input type="number" id="alarmSeconds" min="0" max="59" placeholder="00">
+                    </label>
+                    <label>
+                        AM/PM
+                        <select id="alarmPeriod">
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="alarm-settings">
+                    <label>
+                        Tone
+                        <select id="alarmTone">
+                            <option value="beep">Beep</option>
+                            <option value="chime">Chime</option>
+                            <option value="buzzer">Buzzer</option>
+                            <option value="file">Custom file</option>
+                        </select>
+                    </label>
+                    <label class="file-input">
+                        Audio file
+                        <input type="file" id="alarmFile" accept="audio/*">
+                    </label>
+                    <label>
+                        Duration (s)
+                        <input type="number" id="alarmDuration" min="5" max="600" value="60">
+                    </label>
+                </div>
+                <div class="alarm-actions">
+                    <button id="setAlarmButton">Set Alarm</button>
+                    <button id="toggleAlarmButton" class="secondary">Enable</button>
+                    <button id="stopAlarmButton" class="secondary">Stop</button>
+                </div>
+                <div class="alarm-status" id="alarmStatus">No alarm set.</div>
+            </div>
+            <div class="stopwatch-panel">
+                <h3>Stopwatch</h3>
+                <div class="stopwatch-display" id="stopwatchDisplay">00:00.00</div>
+                <div class="stopwatch-actions">
+                    <button id="swStartStop">Start</button>
+                    <button id="swLap" class="secondary">Lap</button>
+                    <button id="swReset" class="secondary">Reset</button>
+                </div>
+                <ol class="laps" id="lapsList"></ol>
+            </div>
+        </div>
+    </main>
+    <script src="index.js" defer></script>
+</body>
+</html>

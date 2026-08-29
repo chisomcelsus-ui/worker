@@ -1,0 +1,18 @@
+.theme-toggle {
+    position: relative;
+    z-index: 1;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    background: rgba(59, 130, 246, 0.25);
+    color: #1d4ed8;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 14px;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    background: rgba(59, 130, 246, 0.38);
+    box-shadow: 0 12px 34px rgba(59, 130, 246, 0.28);
+}

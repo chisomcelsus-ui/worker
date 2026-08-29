@@ -1,0 +1,12 @@
+Table{
+    border-collapse: collapse;
+    width: 400px;
+    text-align: center;
+}
+th, td{
+    border: 1px solid rgb(67, 37, 221);
+    padding: 10px;
+}
+tr{
+    background-color: #9190c5;
+}

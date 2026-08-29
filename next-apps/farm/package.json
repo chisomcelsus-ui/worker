@@ -1,0 +1,11 @@
+{
+  "name": "farm",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix peter run dev",
+    "build": "npm --prefix peter run build",
+    "start": "npm --prefix peter run start",
+    "lint": "npm --prefix peter run lint"
+  }
+}

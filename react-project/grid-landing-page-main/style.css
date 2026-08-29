@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #03528b;
+    color: rgb(242, 235, 235);
+}
+
+
+/* MAIN PAGE */
+
+.page {
+    min-height: 100vh;
+    padding: 25px 35px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 5px 30px;
+}
+
+.logo {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.menu {
+    font-size: 25px;
+    cursor: pointer;
+}
+
+
+/* HERO */
+
+.hero {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    border-top: 1px solid rgba(255, 225, 33, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* LEFT SIDE */
+
+.hero-text {
+    padding: 100px 50px 80px 5px;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-text h1 {
+    font-size: 58px;
+    line-height: 1;
+    font-weight: 400;
+    max-width: 500px;
+}
+
+.hero-text p {
+    margin-top: 45px;
+
+    max-width: 400px;
+
+    font-size: 16px;
+    line-height: 1.6;
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.stat {
+    position: relative;
+
+    padding: 40px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat:nth-child(odd) {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat:nth-child(3),
+.stat:nth-child(4) {
+    border-bottom: none;
+}
+
+
+.icon {
+    font-size: 25px;
+}
+
+
+.stat h2 {
+    font-size: 38px;
+    font-weight: 400;
+
+    margin-top: 35px;
+}
+
+
+.stat h3 {
+    font-size: 14px;
+    margin-top: 55px;
+}
+
+
+.stat p {
+    margin-top: 8px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: rgba(255, 255, 255, 0.65);
+}
+
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 20px 5px 5px;
+
+    font-size: 11px;
+
+    color: rgba(255, 255, 255, 0.75);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .page {
+        padding: 20px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-text {
+        padding: 60px 10px;
+        border-right: none;
+    }
+
+    .hero-text h1 {
+        font-size: 45px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+        padding: 25px 15px;
+    }
+
+    .stat h2 {
+        font-size: 30px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+    }
